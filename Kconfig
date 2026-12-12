@@ -1,0 +1,15 @@
+config KB40H_USB_DFU_TOUCH
+    bool "kb40h: entra nel bootloader UF2 con tocco a 1200 baud"
+    depends on USB_CDC_ACM
+    select UART_LINE_CTRL
+
+config KB40H_UI_ROTATE_CCW
+    bool "kb40h: ruota la schermata di stato in senso antiorario"
+    help
+      Di default la schermata verticale e' ruotata in senso orario.
+
+config KB40H_STATUS_SCREEN_DEPS
+    bool
+    default y if ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+    select LV_USE_CANVAS
+    select LV_FONT_UNSCII_8

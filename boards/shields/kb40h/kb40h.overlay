@@ -114,6 +114,8 @@
 /* Display OLED 0.91" 128x32 SSD1306 su I2C: SDA = P0.17, SCL = P0.20 */
 &pro_micro_i2c {
     status = "okay";
+    compatible = "nordic,nrf-twim";   /* DMA + interrupt: niente busy-wait che affama gli altri thread */
+    zephyr,concat-buf-size = <1024>;   /* ZMK manda fino a ~512 byte per scrittura */
 
     oled: ssd1306@3c {
         compatible = "solomon,ssd1306fb";
@@ -124,10 +126,8 @@
         page-offset = <0>;
         display-offset = <0>;
         multiplex-ratio = <31>;
-        segment-remap;      // se l'immagine e' capovolta: togli questa riga e com-invdir
-        com-invdir;
         com-sequential;
-        inversion-on;       // se vedi i colori invertiti (sfondo bianco): togli questa riga
+        inversion-on;       // colori giusti su questo modulo
         prechargep = <0x22>;
         ready-time-ms = <500>;
     };
